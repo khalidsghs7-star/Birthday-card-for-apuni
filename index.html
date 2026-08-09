@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Card for APUNI</title>
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-glow: #ff758c;
+      --gold-accent: #e0aa3e;
+      --bg-gradient: linear-gradient(135deg, #1a1c29 0%, #2a1b3d 50%, #441e42 100%);
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --text-main: #f8f9fa;
+      --text-muted: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-gradient);
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Glowing Orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .orb-1 {
+      width: 320px;
+      height: 320px;
+      background: #ff758c;
+      top: 10%;
+      left: 15%;
+      animation: floatOrb 10s infinite alternate ease-in-out;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: #8a2be2;
+      bottom: 10%;
+      right: 15%;
+      animation: floatOrb 12s infinite alternate-reverse ease-in-out;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -40px) scale(1.1); }
+    }
+
+    /* Floating Aesthetic Sparkles */
+    .sparkle {
+      position: absolute;
+      font-size: 1.5rem;
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.4;
+      animation: float 7s ease-in-out infinite alternate;
+    }
+
+    .s1 { top: 12%; left: 10%; animation-delay: 0s; }
+    .s2 { top: 25%; right: 12%; animation-delay: 1.5s; }
+    .s3 { bottom: 18%; left: 8%; animation-delay: 3s; }
+    .s4 { bottom: 22%; right: 10%; animation-delay: 2s; }
+    .s5 { top: 60%; left: 5%; animation-delay: 4s; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.3; }
+      100% { transform: translateY(-25px) rotate(15deg) scale(1.2); opacity: 0.7; }
+    }
+
+    /* Glassmorphism Card Container */
+    .card-container {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      padding: 45px 35px;
+      border-radius: 28px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      text-align: center;
+      max-width: 440px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #ffccd5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    input[type="date"] {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+      color-scheme: dark;
+    }
+
+    input[type="date"]:focus {
+      border-color: var(--primary-glow);
+      box-shadow: 0 0 15px rgba(255, 117, 140, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    button {
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      color: #ffffff;
+      border: none;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 117, 140, 0.35);
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(255, 117, 140, 0.5);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 0.85rem;
+      display: none;
+      margin-top: -5px;
+    }
+
+    /* Modal / Popup Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 10, 18, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 20px;
+      z-index: 10;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .popup {
+      background: rgba(28, 26, 43, 0.85);
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 35px 30px;
+      border-radius: 28px;
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      transform: scale(0.9) translateY(20px);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .overlay.active .popup {
+      transform: scale(1) translateY(0);
+    }
+
+    .popup-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+      display: inline-block;
+      animation: pulseIcon 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseIcon {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .popup h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff 0%, #ffe3e8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    /* Photo Stack Layout */
+    .photo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 25px;
+    }
+
+    .photo-frame {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.4s ease;
+    }
+
+    .photo-frame:hover {
+      transform: scale(1.02);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .popup p {
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-size: 1.02rem;
+      font-weight: 300;
+      margin-bottom: 28px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 12px 30px;
+      box-shadow: none;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glowing Orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Ambient Sparkles -->
+  <div class="sparkle s1">✨</div>
+  <div class="sparkle s2">💖</div>
+  <div class="sparkle s3">✨</div>
+  <div class="sparkle s4">🎉</div>
+  <div class="sparkle s5">🌸</div>
+
+  <!-- Input Card Container -->
+  <div class="card-container">
+    <h1>Secret Wish Box</h1>
+    <p class="subtitle">Enter the special date to unlock your personalized birthday surprise ✨</p>
+    
+    <div class="input-group">
+      <input type="date" id="dateInput" />
+      <span class="error-msg" id="errorMsg">That's not the right date! Try 10 August 2026.</span>
+      <button onclick="checkDate()">Unlock Wish</button>
+    </div>
+  </div>
+
+  <!-- Birthday Popup Modal -->
+  <div class="overlay" id="popupOverlay">
+    <div class="popup">
+      <div class="popup-icon">👑</div>
+      <h2>Happy Birthday, Sister!</h2>
+
+      <!-- Integrated Photo Stack -->
+      <div class="photo-stack">
+        <div class="photo-frame"><img src="image_0.png" alt="Happy Family 1" /></div>
+        <div class="photo-frame"><img src="image_1.png" alt="Happy Family 2" /></div>
+      </div>
+
+      <p>
+        To the most incredible sister in the world! May your day be filled with endless joy, laughter, and all the sweet things you love. Thank you for always being my best friend and biggest supporter. Here’s to a fantastic year ahead! ❤️
+      </p>
+      <button class="close-btn" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function checkDate() {
+      const input = document.getElementById('dateInput').value;
+      const errorMsg = document.getElementById('errorMsg');
+      const overlay = document.getElementById('popupOverlay');
+
+      // Check for 10 August 2026 (YYYY-MM-DD format)
+      if (input === '2026-08-10') {
+        errorMsg.style.display = 'none';
+        overlay.classList.add('active');
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    function closePopup() {
+      document.getElementById('popupOverlay').classList.remove('active');
+    }
+  </script>
+
+</body>
+</html>
